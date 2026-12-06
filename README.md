@@ -39,7 +39,7 @@ installer as artifacts.
 
 Open the `.pkg` from the `-installer` artifact. It installs to
 `/Library/Java/JavaVirtualMachines/openjdk-mojave-25.jdk`, replacing an earlier install there.
-The package isn't signed, so Gatekeeper blocks a double-click: right-click it and choose *Open*.
+The package and the binaries are notarized and signed by Polyfrost Inc.
 
 To uninstall:
 
