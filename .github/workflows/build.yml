@@ -58,7 +58,7 @@ jobs:
       JDK_VERSION: ${{ needs.check.outputs.version }}
       MACOSX_MIN: '10.14'
       BUILD_DIR: jdk/build/macosx-x86_64-server-release
-      INSTALL_DIR: /Library/Java/JavaVirtualMachines/openjdk-mojave-25.jdk
+      INSTALL_DIR: /Library/Java/JavaVirtualMachines/polyfrost-25.jdk
     steps:
       - uses: actions/checkout@v7
 
@@ -106,6 +106,11 @@ jobs:
           --without-version-opt
           --with-macosx-codesign=hardened
           --with-macosx-codesign-identity="$APPLE_SIGNING_IDENTITY"
+          --with-vendor-name="Polyfrost"
+          --with-vendor-url="https://polyfrost.org/"
+          --with-vendor-bug-url="https://github.com/Polyfrost/java-25-mojave/issues"
+          --with-vendor-vm-bug-url="https://github.com/Polyfrost/java-25-mojave/issues"
+          --with-vendor-version-string="Polyfrost"
 
       - name: Build
         working-directory: jdk
@@ -137,9 +142,9 @@ jobs:
           mkdir "$RUNNER_TEMP/installer"
           pkgbuild --root "$RUNNER_TEMP/pkgroot" --component-plist "$RUNNER_TEMP/component.plist" \
             --install-location "$(dirname "$INSTALL_DIR")" \
-            --identifier org.polyfrost.openjdk-mojave-25 --version "$JDK_VERSION" \
+            --identifier org.polyfrost.openjdk-25 --version "$JDK_VERSION" \
             --sign "$APPLE_INSTALLER_IDENTITY" --timestamp \
-            "$RUNNER_TEMP/installer/openjdk-mojave-$JDK_VERSION.pkg"
+            "$RUNNER_TEMP/installer/polyfrost-openjdk-$JDK_VERSION.pkg"
 
       - name: Notarize installer
         env:
@@ -172,10 +177,10 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: jdk-${{ env.JDK_VERSION }}-macos-x64
+          name: polyfrost-jdk-${{ env.JDK_VERSION }}-macos-x64
           path: ${{ env.BUILD_DIR }}/bundles/*.tar.gz
 
       - uses: actions/upload-artifact@v7
         with:
-          name: jdk-${{ env.JDK_VERSION }}-macos-x64-installer
+          name: polyfrost-jdk-${{ env.JDK_VERSION }}-macos-x64-installer
           path: ${{ runner.temp }}/installer/*.pkg

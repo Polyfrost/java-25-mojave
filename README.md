@@ -38,14 +38,14 @@ installer as artifacts.
 ## Installing
 
 Open the `.pkg` from the `-installer` artifact. It installs to
-`/Library/Java/JavaVirtualMachines/openjdk-mojave-25.jdk`, replacing an earlier install there.
+`/Library/Java/JavaVirtualMachines/polyfrost-25.jdk`, replacing an earlier install there.
 The package and the binaries are notarized and signed by Polyfrost Inc.
 
 To uninstall:
 
 ```sh
-sudo rm -rf /Library/Java/JavaVirtualMachines/openjdk-mojave-25.jdk
-sudo pkgutil --forget org.polyfrost.openjdk-mojave-25
+sudo rm -rf /Library/Java/JavaVirtualMachines/polyfrost-25.jdk
+sudo pkgutil --forget org.polyfrost.openjdk-25
 ```
 
 If a patch stops applying to a new release branch, the *Apply patches* step fails; rebase the
